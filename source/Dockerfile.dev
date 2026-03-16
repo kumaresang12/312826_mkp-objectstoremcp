@@ -1,0 +1,11 @@
+FROM python:3.12
+WORKDIR /app
+COPY server.py /app/server.py
+COPY storage_adapters /app/storage_adapters
+COPY requirements.txt /app/requirements.txt
+RUN apt-get -y update
+RUN pip3 install --upgrade pip
+RUN pip3 install -U -r /app/requirements.txt
+RUN chmod +x server.py
+EXPOSE 8032
+CMD ["python","server.py"]
