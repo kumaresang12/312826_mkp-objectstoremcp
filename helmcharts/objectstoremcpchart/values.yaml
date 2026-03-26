@@ -35,10 +35,10 @@ deployment:
   replicaCount: 1
 #aiindevops.azurecr.io/aiindevops/development/objectstore-mcp:v1.0.0
 image:
-  registry: aiindevops.azurecr.io/aiindevops/
-  repository: development/
-  name: objectstore-mcp
-  tag: v1
+  registry: 
+  repository: 
+  name: 
+  tag: 
   pullPolicy: IfNotPresent
  # Overrides the image tag whose default is the chart appVersion.
 
