@@ -4,6 +4,8 @@
 
 #below are global variables declared in the same way for most of the tools
 
+### All env values required must be defined under config ###
+
 global:
   image:
     repository: ""
