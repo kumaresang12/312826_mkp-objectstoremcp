@@ -1,6 +1,6 @@
 from fastmcp import FastMCP
 from storage_adapters.adapter_factory import get_adapter
-from typing import Dict, Any
+from typing import Dict, Any, Union
 
 mcp = FastMCP("object_store")
 
@@ -42,7 +42,7 @@ def connect_storage(storage_type: str, credentials: str = None) -> dict:
                   "message": {"type": "string", "description": "Status message"}
               }
           })
-def create_file(storage_type: str, credentials: str, file_path: str, file_name: str, content: Dict[str, Any], content_type:str):
+def create_file(storage_type: str, credentials: str, file_path: str, file_name: str, content: Union[Dict[str, Any], str], content_type:str):
     try:
         adapter = get_adapter(
             type = storage_type,
