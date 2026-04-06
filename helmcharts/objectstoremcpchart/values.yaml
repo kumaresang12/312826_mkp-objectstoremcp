@@ -4,6 +4,8 @@
 
 #below are global variables declared in the same way for most of the tools
 
+### All env values required must be defined under config ###
+
 global:
   image:
     repository: ""
@@ -17,16 +19,16 @@ global:
   serveAshttps: ""
   secret_data:
     enabled: false
-    VAULT_TOKEN: ""
-    DATABASE_PASSWORD: ""
-    AD_FERNET_KEY: ""
-    AD_CLIENT_SECRET: ""
   config:
     enable: true
     AWS_REGION: ""
     AWS_ACCESS_KEY_ID: ""
     AWS_SECRET_ACCESS_KEY: ""
     BUCKET_NAME: ""
+    VAULT_TOKEN: ""
+    DATABASE_PASSWORD: ""
+    AD_FERNET_KEY: ""
+    AD_CLIENT_SECRET: ""
 
 
 deployment:
