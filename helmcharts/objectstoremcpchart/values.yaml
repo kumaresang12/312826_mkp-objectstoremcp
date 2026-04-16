@@ -127,11 +127,11 @@ resources:
   # resources, such as Minikube. If you do want to specify resources, uncomment the following
   # lines, adjust them as necessary, and remove the curly braces after 'resources:'.
   limits:
+    cpu: 500m
+    memory: 1Gi
+  requests:
     cpu: 100m
     memory: 500Mi
-  requests:
-    cpu: 50m
-    memory: 100Mi
 
 ###########Configmap File Values###############
 
