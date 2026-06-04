@@ -36,56 +36,36 @@ spec:
           {{- tpl (toYaml . | nindent 6) $ }}
         {{- end }}
       {{- end }}
-      {{- with .Values.imagePullSecrets }}
-      imagePullSecrets:
-        {{- toYaml . | nindent 8 }}
-      {{- end }}
       {{- if .Values.automountServiceAccountToken }}
       automountServiceAccountToken: {{ .Values.automountServiceAccountToken.enabled }}
       {{- end }}
       containers:
         - name: {{ .Chart.Name }}
-          image: "{{ default .Values.global.objectstoremcp.image }}"
-          imagePullPolicy: {{ .Values.image.pullPolicy }}  
+          {{- if and .Values.image.repository .Values.image.tag }}
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          {{- else if .Values.global.objectstoremcp.image }}
+          image: "{{ .Values.global.objectstoremcp.image }}"
+          {{- else }}
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
+          {{- end }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
           ports:
           {{- with .Values.Ports }}
               {{- toYaml . | nindent 10 }}
           {{- end }}
-          env:
-            {{- /*
-             Mention the Mandatory Default ENV Values(Don't Remove the values added below)
-            */}}
-            {{- if .Values.global.secret_data.enabled }}
-            - name: VAULT_TOKEN
-              valueFrom:
-                secretKeyRef:
-                  name: objectstoremcp-secrets
-                  key: VAULT_TOKEN
-            - name: PGSQL_PASS
-              valueFrom:
-                secretKeyRef:
-                  name: objectstoremcp-secrets
-                  key: DATABASE_PASSWORD
-            - name: AD_CLIENT_SECRET
-              valueFrom:
-                secretKeyRef:
-                  name: objectstoremcp-secrets
-                  key: AD_CLIENT_SECRET
-            - name: AD_FERNET_KEY
-              valueFrom:
-                secretKeyRef:
-                  name: objectstoremcp-secrets
-                  key: AD_FERNET_KEY
-             {{- end }}
+          envFrom:
+            - configMapRef:
+                name: {{ include "common.configmapName" . }}
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
-          envFrom:
-            {{- if .Values.configmapEnvFrom.enabled }}
-              {{- range $value := .Values.configmapEnvFromField }}
-          - configMapRef:
-              name: {{ $value.configMapName }}
-              {{- end }}
-            {{- end }}
+          {{- if .Values.livenessProbe }}
+          livenessProbe:
+            {{- toYaml .Values.livenessProbe | nindent 12 }}
+          {{- end }}
+          {{- if .Values.readinessProbe }}
+          readinessProbe:
+            {{- toYaml .Values.readinessProbe | nindent 12 }}
+          {{- end }}
           volumeMounts:
           {{- /* 
              Mention the required default volume mounts here,please refer to the below snippet 

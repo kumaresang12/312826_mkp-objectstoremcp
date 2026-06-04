@@ -7,8 +7,8 @@
 ### All env values required must be defined under config ###
 
 global:
-  image:
-    repository: ""
+  objectstoremcp:
+    image: ""
   dns:
     enabled: false
   tls:
@@ -19,16 +19,11 @@ global:
   serveAshttps: ""
   secret_data:
     enabled: false
-  config:
-    enable: true
-    AWS_REGION: ""
-    AWS_ACCESS_KEY_ID: ""
-    AWS_SECRET_ACCESS_KEY: ""
-    BUCKET_NAME: ""
-    VAULT_TOKEN: ""
-    DATABASE_PASSWORD: ""
-    AD_FERNET_KEY: ""
-    AD_CLIENT_SECRET: ""
+  config: {}
+  secrets: {}
+
+# Flat env vars injected by the deploy workflow via placeholder substitution
+env: {}
 
 
 deployment:
@@ -37,17 +32,12 @@ deployment:
   replicaCount: 1
 #aiindevops.azurecr.io/aiindevops/development/objectstore-mcp:v1.0.0
 image:
-  registry: 
-  repository: 
-  name: 
-  tag: 
-  pullPolicy: IfNotPresent
- # Overrides the image tag whose default is the chart appVersion.
+repository: ""
+tag: ""
+pullPolicy: Always
 
 api_base_path: "/objectstoremcp(/|$)(.*)"
 
-imagePullSecrets:
-- name: regcred
 nameOverride: ""
 fullnameOverride: ""
 
@@ -121,6 +111,22 @@ Ports:
 
 #############Generic Pod Values###################
 
+livenessProbe:
+  httpGet:
+    path: /.well-known/agent.json
+    port: 8032
+  initialDelaySeconds: 15
+  periodSeconds: 20
+  failureThreshold: 3
+
+readinessProbe:
+  httpGet:
+    path: /.well-known/agent.json
+    port: 8032
+  initialDelaySeconds: 10
+  periodSeconds: 10
+  failureThreshold: 3
+
 resources:
   # We usually recommend not to specify default resources and to leave this as a conscious
   # choice for the user. This also increases chances charts run on environments with little
@@ -145,11 +151,7 @@ configmap:
   annotations: {}
   configmapFromValues:
     enabled: true
-  configmapContents:
-    AWS_REGION: "{{- .Values.global.config.AWS_REGION }}"
-    AWS_ACCESS_KEY_ID: "{{- .Values.global.config.AWS_ACCESS_KEY_ID }}"
-    AWS_SECRET_ACCESS_KEY: "{{- .Values.global.config.AWS_SECRET_ACCESS_KEY }}"
-    BUCKET_NAME: "{{- .Values.global.config.BUCKET_NAME }}" 
+  configmapContents: {}
 
 
 #############RBAC Values###################
@@ -161,13 +163,13 @@ automountServiceAccountToken:
 ############HPA (HorizontalPodAutoscaler) Section##############
 
 hpa:
-  enabled: false
-  minReplicas: 1
-  maxReplicas: 10
-  # average total CPU usage per pod (1-100)
-  targetCPUUtilizationPercentage: 80
-  # average memory usage per pod (100Mi-1Gi)
-  # targetMemoryUtilizationPercentage: 80
+enabled: true
+minReplicas: 1
+maxReplicas: 5
+# average total CPU usage per pod (1-100)
+targetCPUUtilizationPercentage: 80
+# average memory usage per pod (100Mi-1Gi)
+targetMemoryUtilizationPercentage: 80
 
 #####THE BELOW BLOCKS ARE FOR SERVICE.YAML FILES#####
 #Add the extra service ports from here or uncomment##
