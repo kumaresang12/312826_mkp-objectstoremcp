@@ -5,14 +5,10 @@ metadata:
   name: objectstoremcp
 
 values:
-  # ?? From SSM Parameter Store ??????????????????????????????????????????????
+  ##### From SSM Parameter Store ################################
   # Pattern: "ssm:///${ENVIRONMENT}/<path>"
-  AWS_REGION:            "ssm:///${ENVIRONMENT}/riai/marketplace/objectstoremcp/aws_region"
-  AWS_ACCESS_KEY_ID:     "ssm:///${ENVIRONMENT}/riai/marketplace/objectstoremcp/aws_access_key_id"
-  AWS_SECRET_ACCESS_KEY: "ssm:///${ENVIRONMENT}/riai/marketplace/objectstoremcp/aws_secret_access_key"
-  BUCKET_NAME:           "ssm:///${ENVIRONMENT}/riai/marketplace/objectstoremcp/bucket_name"
 
-  # ?? From workflow environment ?????????????????????????????????????????????
+  #### From workflow environment ################################
   # Set by deployments/applications/objectstoremcp/environments/<type>.yaml
   # in 312826_ci-cd before placeholder substitution runs
   ENVIRONMENT: "env://ENVIRONMENT"
