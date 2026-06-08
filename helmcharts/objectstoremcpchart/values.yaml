@@ -32,9 +32,9 @@ deployment:
   replicaCount: 1
 #aiindevops.azurecr.io/aiindevops/development/objectstore-mcp:v1.0.0
 image:
-repository: ""
-tag: ""
-pullPolicy: Always
+  repository: ""
+  tag: ""
+  pullPolicy: Always
 
 api_base_path: "/objectstoremcp(/|$)(.*)"
 
@@ -106,8 +106,8 @@ customVolumes:
 #############Generic Container Values############
 
 Ports:
-- containerPort: 8032
-  protocol: TCP
+  - containerPort: 8032
+    protocol: TCP
 
 #############Generic Pod Values###################
 
@@ -163,13 +163,13 @@ automountServiceAccountToken:
 ############HPA (HorizontalPodAutoscaler) Section##############
 
 hpa:
-enabled: true
-minReplicas: 1
-maxReplicas: 5
-# average total CPU usage per pod (1-100)
-targetCPUUtilizationPercentage: 80
-# average memory usage per pod (100Mi-1Gi)
-targetMemoryUtilizationPercentage: 80
+  enabled: true
+  minReplicas: 1
+  maxReplicas: 5
+  # average total CPU usage per pod (1-100)
+  targetCPUUtilizationPercentage: 80
+  # average memory usage per pod (100Mi-1Gi)
+  targetMemoryUtilizationPercentage: 80
 
 #####THE BELOW BLOCKS ARE FOR SERVICE.YAML FILES#####
 #Add the extra service ports from here or uncomment##
