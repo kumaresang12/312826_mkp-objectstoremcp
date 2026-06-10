@@ -112,6 +112,7 @@ Ports:
 #############Generic Pod Values###################
 
 livenessProbe:
+  enabled: false
   httpGet:
     path: /.well-known/agent.json
     port: 8032
@@ -120,6 +121,7 @@ livenessProbe:
   failureThreshold: 3
 
 readinessProbe:
+  enabled: false
   httpGet:
     path: /.well-known/agent.json
     port: 8032
