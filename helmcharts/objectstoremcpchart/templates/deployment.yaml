@@ -77,6 +77,8 @@ spec:
                   name: objectstoremcp-secrets
                   key: AD_FERNET_KEY
              {{- end }}
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
           envFrom:
             {{- if .Values.configmapEnvFrom.enabled }}
               {{- range $value := .Values.configmapEnvFromField }}

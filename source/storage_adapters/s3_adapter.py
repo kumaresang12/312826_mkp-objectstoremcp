@@ -2,7 +2,7 @@ import base64
 import boto3, os, json
 from fastmcp import FastMCP
 from .base_adapter import BaseAdapter
-from typing import Dict, Any
+from typing import Dict, Any, Union
 
 
 class S3Adapter(BaseAdapter):
@@ -32,7 +32,7 @@ class S3Adapter(BaseAdapter):
                 "message": f"Failed to connect to S3 bucket '{self.bucket_name}': {e}"
             }
 
-    def create_file(self, file_path: str, file_name: str, content: Dict[str, Any], content_type:str) -> dict:
+    def create_file(self, file_path: str, file_name: str, content: Union[Dict[str, Any], str], content_type:str) -> dict:
         path = f"{file_path}"
 
         try:

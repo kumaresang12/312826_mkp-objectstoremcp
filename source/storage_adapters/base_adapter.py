@@ -1,5 +1,5 @@
 from abc import ABC , abstractmethod
-from typing import Dict, Any
+from typing import Dict, Any, Union
 
 
 class BaseAdapter(ABC):
@@ -8,7 +8,7 @@ class BaseAdapter(ABC):
         pass
 
     @abstractmethod
-    def create_file(self, file_path: str, file_name:str, content: Dict[str, Any], content_type: str) -> dict:
+    def create_file(self, file_path: str, file_name:str, content: Union[Dict[str, Any], str], content_type: str) -> dict:
         pass
 
     @abstractmethod
