@@ -14,7 +14,7 @@ global:
   ### All environment variables used must be declared here and must be defined in required templates ###
   config:
     enable: true
-    AWS_REGION: "###REGION###"
+    AWS_REGION: "###AWS_REGION###"
     ACCOUNT_ID: "###ACCOUNT_ID###"
     ENVIRONMENT: "###ENVIRONMENT###"
     BUCKET_NAME: "###BUCKET_NAME##"
