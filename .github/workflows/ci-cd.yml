@@ -75,7 +75,7 @@ jobs:
       ssm-parameters: |
         ENVIRONMENT=/riai/environment/name
         ACCOUNT_ID=/riai/environment/aws_account_id
-        REGION=/riai/environment/aws_region
+        AWS_REGION=/riai/environment/aws_region
         BUCKET_NAME=/riai/marketplace/s3/bucket_name
       ssm-fail-on-missing: true
       # Secrets as JSON — keys are Helm value paths
