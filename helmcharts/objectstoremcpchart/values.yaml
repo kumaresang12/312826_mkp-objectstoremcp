@@ -23,6 +23,8 @@ global:
     enable: true
     AWS_REGION: ""
     BUCKET_NAME: ""
+    ACCOUNT_ID: ""
+    ENVIRONMENT: ""
 
 
 deployment:
@@ -141,7 +143,9 @@ configmap:
     enabled: true
   configmapContents:
     AWS_REGION: "{{- .Values.global.config.AWS_REGION }}"
-    BUCKET_NAME: "{{- .Values.global.config.BUCKET_NAME }}" 
+    BUCKET_NAME: "{{- .Values.global.config.BUCKET_NAME }}"
+    REGION: "{{- .Values.global.config.REGION }}"
+    KEY_ID: "alias/{{- .Values.global.config.ENVIRONMENT }}-riai-marketplace-secrets"
 
 
 #############RBAC Values###################
@@ -149,6 +153,13 @@ configmap:
 #To disable the token to automatically mounted to the pod after it has been created  
 automountServiceAccountToken:
   enabled: false
+
+###### Service Account ###############
+serviceAccount:
+  create: true
+  name: objectstoremcp-sa
+  automount: true
+  roleArn: "arn:aws:iam::{{- .Values.global.config.ACCOUNT_ID }}:role/{{- .Values.global.config.ENVIRONMENT }}-marketplace-irsa"
 
 ############HPA (HorizontalPodAutoscaler) Section##############
 
