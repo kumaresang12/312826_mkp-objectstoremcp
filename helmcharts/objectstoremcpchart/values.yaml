@@ -144,7 +144,6 @@ configmap:
   configmapContents:
     AWS_REGION: "{{- .Values.global.config.AWS_REGION }}"
     BUCKET_NAME: "{{- .Values.global.config.BUCKET_NAME }}"
-    REGION: "{{- .Values.global.config.REGION }}"
     KEY_ID: "alias/{{- .Values.global.config.ENVIRONMENT }}-riai-marketplace-secrets"
 
 
