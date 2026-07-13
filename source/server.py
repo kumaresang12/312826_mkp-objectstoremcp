@@ -42,10 +42,10 @@ def connect_storage(storage_type: str, credentials: str = None) -> dict:
                   "message": {"type": "string", "description": "Status message"}
               }
           })
-def create_file(storage_type: str, credentials: str, file_path: str, file_name: str, content: Union[Dict[str, Any], str], content_type:str):
+def create_file(storage_type: str, file_path: str, file_name: str, content: Union[Dict[str, Any], str], content_type:str, credentials: str = None):
     try:
         adapter = get_adapter(
-            type = storage_type,
+            type=storage_type,
             credentials=credentials
         )     
         if not hasattr(adapter, "create_file"):
@@ -78,7 +78,7 @@ def create_file(storage_type: str, credentials: str, file_path: str, file_name: 
                     "message": {"type": "string", "description": "Status message"}
                 }
           })
-def read_file(storage_type: str, credentials: str, file_path: str, file_name: str) -> dict:
+def read_file(storage_type: str, file_path: str, file_name: str, credentials: str = None) -> dict:
 
     try:
         adapter = get_adapter(
@@ -112,11 +112,11 @@ def read_file(storage_type: str, credentials: str, file_path: str, file_name: st
                   "message": {"type": "string", "description": "Status message"}
               }
           })
-def delete_file(storage_type: str, credentials:str, file_path: str, file_name: str) -> dict:
+def delete_file(storage_type: str, file_path: str, file_name: str, credentials: str = None) -> dict:
     try:
         adapter = get_adapter(
             type=storage_type,
-            credentials =credentials
+            credentials=credentials
         )
 
         if not hasattr(adapter, "delete_file"):
