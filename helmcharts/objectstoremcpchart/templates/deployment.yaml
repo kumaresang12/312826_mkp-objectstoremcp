@@ -46,7 +46,6 @@ spec:
       {{- if .Values.serviceAccount.automount }}
       automountServiceAccountToken: {{ .Values.serviceAccount.automount }}
       {{- end }}
-      {{- end }}
       {{- if .Values.automountServiceAccountToken }}
       automountServiceAccountToken: {{ .Values.automountServiceAccountToken.enabled }}
       {{- end }}
