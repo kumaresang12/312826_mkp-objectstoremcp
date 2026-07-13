@@ -15,12 +15,6 @@ global:
   config:
     enable: true
     AWS_REGION: "###AWS_REGION###"
-    AWS_ACCESS_KEY_ID: "###AWS_ACCESS_KEY_ID###"
-    AWS_SECRET_ACCESS_KEY: "###AWS_SECRET_ACCESS_KEY###"
     BUCKET_NAME: "###BUCKET_NAME###"
-    VAULT_TOKEN: "###VAULT_TOKEN###"
-    DATABASE_PASSWORD: "###DATABASE_PASSWORD###"
-    AD_CLIENT_SECRET: "###AD_CLIENT_SECRET###"
-    AD_FERNET_KEY: "###AD_FERNET_KEY###"
   objectstoremcp:
     image: "###IMAGE###"

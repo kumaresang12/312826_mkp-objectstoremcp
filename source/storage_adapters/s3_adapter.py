@@ -1,20 +1,17 @@
-import base64
 import boto3, os, json
-from fastmcp import FastMCP
 from .base_adapter import BaseAdapter
 from typing import Dict, Any, Union
 
 
 class S3Adapter(BaseAdapter):
     def __init__(self, credentials: str = None):
-        decodedCreds = base64.b64decode(credentials).decode() if credentials else None
-        self.credentials = json.loads(decodedCreds) if decodedCreds else None
+        region = os.environ.get("AWS_REGION")
+        self.bucket_name = os.environ.get("BUCKET_NAME")
 
-        self.s3 = boto3.client('s3',
-                            region_name=self.credentials.get("region") if self.credentials else None,
-                            aws_access_key_id=self.credentials.get("access_key") if self.credentials else None,
-                            aws_secret_access_key=self.credentials.get("secret_key") if self.credentials else None)
-        self.bucket_name= self.credentials.get("bucket_name") if self.credentials else None
+        # With IRSA, boto3 automatically picks up credentials from the
+        # projected service account token (AWS_WEB_IDENTITY_TOKEN_FILE +
+        # AWS_ROLE_ARN) injected by the EKS pod identity webhook.
+        self.s3 = boto3.client('s3', region_name=region)
 
     def connect_storage(self) -> dict:
         try:
