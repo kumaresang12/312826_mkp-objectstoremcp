@@ -8,6 +8,11 @@ class S3Adapter(BaseAdapter):
         region = os.environ.get("AWS_REGION")
         self.bucket_name = os.environ.get("BUCKET_NAME")
 
+        if not region:
+            raise EnvironmentError("AWS_REGION is not defined.")
+        if not self.bucket_name:
+            raise EnvironmentError("BUCKET_NAME is not defined.")
+
         # With IRSA, boto3 automatically picks up credentials from the
         # projected service account token (AWS_WEB_IDENTITY_TOKEN_FILE +
         # AWS_ROLE_ARN) injected by the EKS pod identity webhook.
