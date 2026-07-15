@@ -153,13 +153,6 @@ configmap:
 automountServiceAccountToken:
   enabled: false
 
-###### Service Account ###############
-serviceAccount:
-  create: true
-  name: objectstoremcp-sa
-  automount: true
-  roleArn: "arn:aws:iam::{{- .Values.global.config.ACCOUNT_ID }}:role/{{- .Values.global.config.ENVIRONMENT }}-marketplace-irsa"
-
 ############HPA (HorizontalPodAutoscaler) Section##############
 
 hpa:
