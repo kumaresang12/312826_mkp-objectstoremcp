@@ -40,8 +40,7 @@ spec:
       imagePullSecrets:
         {{- toYaml . | nindent 8 }}
       {{- end }}
-      serviceAccountName: {{ .Values.serviceAccount.name }}
-      automountServiceAccountToken: secretstoremcp-sa
+      serviceAccountName: secretstoremcp-sa
       automountServiceAccountToken: true
       containers:
         - name: {{ .Chart.Name }}
