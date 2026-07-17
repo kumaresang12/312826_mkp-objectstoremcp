@@ -40,9 +40,8 @@ spec:
       imagePullSecrets:
         {{- toYaml . | nindent 8 }}
       {{- end }}
-      {{- if .Values.automountServiceAccountToken }}
-      automountServiceAccountToken: {{ .Values.automountServiceAccountToken.enabled }}
-      {{- end }}
+      serviceAccountName: secretstoremcp-sa
+      automountServiceAccountToken: true
       containers:
         - name: {{ .Chart.Name }}
           image: "{{ default .Values.global.objectstoremcp.image }}"
@@ -51,32 +50,7 @@ spec:
           {{- with .Values.Ports }}
               {{- toYaml . | nindent 10 }}
           {{- end }}
-          env:
-            {{- /*
-             Mention the Mandatory Default ENV Values(Don't Remove the values added below)
-            */}}
-            {{- if .Values.global.secret_data.enabled }}
-            - name: VAULT_TOKEN
-              valueFrom:
-                secretKeyRef:
-                  name: objectstoremcp-secrets
-                  key: VAULT_TOKEN
-            - name: PGSQL_PASS
-              valueFrom:
-                secretKeyRef:
-                  name: objectstoremcp-secrets
-                  key: DATABASE_PASSWORD
-            - name: AD_CLIENT_SECRET
-              valueFrom:
-                secretKeyRef:
-                  name: objectstoremcp-secrets
-                  key: AD_CLIENT_SECRET
-            - name: AD_FERNET_KEY
-              valueFrom:
-                secretKeyRef:
-                  name: objectstoremcp-secrets
-                  key: AD_FERNET_KEY
-             {{- end }}
+          env: []
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
           envFrom:
