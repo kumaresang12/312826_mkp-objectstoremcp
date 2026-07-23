@@ -22,13 +22,9 @@ global:
   config:
     enable: true
     AWS_REGION: ""
-    AWS_ACCESS_KEY_ID: ""
-    AWS_SECRET_ACCESS_KEY: ""
     BUCKET_NAME: ""
-    VAULT_TOKEN: ""
-    DATABASE_PASSWORD: ""
-    AD_FERNET_KEY: ""
-    AD_CLIENT_SECRET: ""
+    ACCOUNT_ID: ""
+    ENVIRONMENT: ""
 
 
 deployment:
@@ -147,9 +143,8 @@ configmap:
     enabled: true
   configmapContents:
     AWS_REGION: "{{- .Values.global.config.AWS_REGION }}"
-    AWS_ACCESS_KEY_ID: "{{- .Values.global.config.AWS_ACCESS_KEY_ID }}"
-    AWS_SECRET_ACCESS_KEY: "{{- .Values.global.config.AWS_SECRET_ACCESS_KEY }}"
-    BUCKET_NAME: "{{- .Values.global.config.BUCKET_NAME }}" 
+    BUCKET_NAME: "{{- .Values.global.config.BUCKET_NAME }}"
+    KEY_ID: "alias/{{- .Values.global.config.ENVIRONMENT }}-riai-marketplace-secrets"
 
 
 #############RBAC Values###################
