@@ -195,6 +195,9 @@ servicePorts:
 serviceAccount:
   name: secretstoremcp-sa
 
+networkpolicy:
+  create: false
+
 ###########Ingress Values##############
 
 ingress:
