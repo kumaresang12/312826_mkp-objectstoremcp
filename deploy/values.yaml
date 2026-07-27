@@ -10,7 +10,7 @@ values:
   ENVIRONMENT:            "ssm:///${ENVIRONMENT}/riai/environment/name"
   ACCOUNT_ID:             "ssm:///${ENVIRONMENT}/riai/environment/aws_account_id"
   AWS_REGION:             "ssm:///${ENVIRONMENT}/riai/environment/aws_region"
-  BUCKET_NAME:         "ssm:///${ENVIRONMENT}/riai/marketplace/s3/bucket_name"
+  BUCKET_NAME:            "ssm:///${ENVIRONMENT}/riai/marketplace/s3/bucket_name"
 
   #### From workflow environment ################################
   # Set by deployments/applications/objectstoremcp/environments/<type>.yaml
