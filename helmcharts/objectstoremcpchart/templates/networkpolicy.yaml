@@ -1,8 +1,8 @@
+{{- if .Values.networkpolicy.create }}
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: {{ include "common.fullname" . }}-netpol
-  namespace: {{ .Release.Namespace }}
+  name: {{ include "common.name" . }}-netpol
   labels:
     {{- include "common.labels" . | nindent 4 }}
 spec:
@@ -17,8 +17,12 @@ spec:
         - namespaceSelector:
             matchLabels:
               kubernetes.io/metadata.name: ingress-nginx
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: ingress-nginx
       ports:
         - protocol: TCP
-          port: 8032
+          port: 5002
   egress:
     - {}
+{{- end }}
