@@ -19,7 +19,11 @@ global:
   serveAshttps: ""
   secret_data:
     enabled: false
-  config: {}
+  config:
+    AWS_REGION: ""
+    BUCKET_NAME: ""
+    ACCOUNT_ID: ""
+    ENVIRONMENT: ""
   secrets: {}
 
 # Flat env vars injected by the deploy workflow via placeholder substitution
@@ -153,7 +157,10 @@ configmap:
   annotations: {}
   configmapFromValues:
     enabled: true
-  configmapContents: {}
+  configmapContents:
+    AWS_REGION: "{{- .Values.env.AWS_REGION }}"
+    BUCKET_NAME: "{{- .Values.env.BUCKET_NAME }}"
+    KEY_ID: "alias/{{- .Values.env.ENVIRONMENT }}-riai-marketplace-secrets"
 
 
 #############RBAC Values###################
@@ -165,7 +172,7 @@ automountServiceAccountToken:
 ############HPA (HorizontalPodAutoscaler) Section##############
 
 hpa:
-  enabled: true
+  enabled: false
   minReplicas: 1
   maxReplicas: 5
   # average total CPU usage per pod (1-100)
@@ -184,6 +191,9 @@ servicePorts:
     targetPort: 8032
     protocol: TCP
     name: "objectstoremcp"
+
+serviceAccount:
+  name: secretstoremcp-sa
 
 ###########Ingress Values##############
 

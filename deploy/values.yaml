@@ -7,6 +7,10 @@ metadata:
 values:
   ##### From SSM Parameter Store ################################
   # Pattern: "ssm:///${ENVIRONMENT}/<path>"
+  ENVIRONMENT:            "ssm:///${ENVIRONMENT}/riai/environment/name"
+  ACCOUNT_ID:             "ssm:///${ENVIRONMENT}/riai/environment/aws_account_id"
+  AWS_REGION:             "ssm:///${ENVIRONMENT}/riai/environment/aws_region"
+  BUCKET_NAME:         "ssm:///${ENVIRONMENT}/riai/marketplace/s3/bucket_name"
 
   #### From workflow environment ################################
   # Set by deployments/applications/objectstoremcp/environments/<type>.yaml
@@ -15,7 +19,7 @@ values:
 
 localDefaults:
   AWS_REGION:            "us-east-1"
-  AWS_ACCESS_KEY_ID:     "local-access-key-id"
-  AWS_SECRET_ACCESS_KEY: "local-secret-access-key"
   BUCKET_NAME:           "local-bucket"
   ENVIRONMENT:           "local"
+  ACCOUNT_ID:            "local"
+

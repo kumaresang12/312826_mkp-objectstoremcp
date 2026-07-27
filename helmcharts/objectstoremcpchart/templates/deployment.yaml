@@ -36,8 +36,9 @@ spec:
           {{- tpl (toYaml . | nindent 6) $ }}
         {{- end }}
       {{- end }}
+      serviceAccountName: {{ .Values.serviceAccount.name }}
       {{- if .Values.automountServiceAccountToken }}
-      automountServiceAccountToken: {{ .Values.automountServiceAccountToken.enabled }}
+      automountServiceAccountToken: true
       {{- end }}
       containers:
         - name: {{ .Chart.Name }}
