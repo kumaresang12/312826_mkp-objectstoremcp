@@ -160,7 +160,7 @@ configmap:
   configmapContents:
     AWS_REGION: "{{- .Values.env.AWS_REGION }}"
     BUCKET_NAME: "{{- .Values.env.BUCKET_NAME }}"
-    KEY_ID: "alias/{{- .Values.env.ENVIRONMENT }}-riai-marketplace-secrets"
+    KEY_ID: "alias/{{- .Values.env.CLOUD_ENVIRONMENT }}-riai-marketplace-secrets"
 
 
 #############RBAC Values###################
