@@ -7,7 +7,7 @@ metadata:
 values:
   ##### From SSM Parameter Store ################################
   # Pattern: "ssm:///${ENVIRONMENT}/<path>"
-  ENVIRONMENT:            "ssm:///${ENVIRONMENT}/riai/environment/name"
+  CLOUD_ENVIRONMENT:      "ssm:///${ENVIRONMENT}/riai/environment/name"
   ACCOUNT_ID:             "ssm:///${ENVIRONMENT}/riai/environment/aws_account_id"
   AWS_REGION:             "ssm:///${ENVIRONMENT}/riai/environment/aws_region"
   BUCKET_NAME:            "ssm:///${ENVIRONMENT}/riai/marketplace/s3/bucket_name"
