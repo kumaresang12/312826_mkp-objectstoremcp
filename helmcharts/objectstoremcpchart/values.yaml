@@ -7,8 +7,8 @@
 ### All env values required must be defined under config ###
 
 global:
-  image:
-    repository: ""
+  objectstoremcp:
+    image: ""
   dns:
     enabled: false
   tls:
@@ -20,11 +20,14 @@ global:
   secret_data:
     enabled: false
   config:
-    enable: true
     AWS_REGION: ""
     BUCKET_NAME: ""
     ACCOUNT_ID: ""
     ENVIRONMENT: ""
+  secrets: {}
+
+# Flat env vars injected by the deploy workflow via placeholder substitution
+env: {}
 
 
 deployment:
@@ -33,17 +36,12 @@ deployment:
   replicaCount: 1
 #aiindevops.azurecr.io/aiindevops/development/objectstore-mcp:v1.0.0
 image:
-  registry: 
-  repository: 
-  name: 
-  tag: 
-  pullPolicy: IfNotPresent
- # Overrides the image tag whose default is the chart appVersion.
+  repository: ""
+  tag: ""
+  pullPolicy: Always
 
 api_base_path: "/objectstoremcp(/|$)(.*)"
 
-imagePullSecrets:
-- name: regcred
 nameOverride: ""
 fullnameOverride: ""
 
@@ -112,10 +110,28 @@ customVolumes:
 #############Generic Container Values############
 
 Ports:
-- containerPort: 8032
-  protocol: TCP
+  - containerPort: 8032
+    protocol: TCP
 
 #############Generic Pod Values###################
+
+livenessProbe:
+  enabled: false
+  httpGet:
+    path: /.well-known/agent.json
+    port: 8032
+  initialDelaySeconds: 15
+  periodSeconds: 20
+  failureThreshold: 3
+
+readinessProbe:
+  enabled: false
+  httpGet:
+    path: /.well-known/agent.json
+    port: 8032
+  initialDelaySeconds: 10
+  periodSeconds: 10
+  failureThreshold: 3
 
 resources:
   # We usually recommend not to specify default resources and to leave this as a conscious
@@ -142,9 +158,9 @@ configmap:
   configmapFromValues:
     enabled: true
   configmapContents:
-    AWS_REGION: "{{- .Values.global.config.AWS_REGION }}"
-    BUCKET_NAME: "{{- .Values.global.config.BUCKET_NAME }}"
-    KEY_ID: "alias/{{- .Values.global.config.ENVIRONMENT }}-riai-marketplace-secrets"
+    AWS_REGION: "{{- .Values.env.AWS_REGION }}"
+    BUCKET_NAME: "{{- .Values.env.BUCKET_NAME }}"
+    KEY_ID: "alias/{{- .Values.env.ENVIRONMENT }}-riai-marketplace-secrets"
 
 
 #############RBAC Values###################
@@ -158,11 +174,11 @@ automountServiceAccountToken:
 hpa:
   enabled: false
   minReplicas: 1
-  maxReplicas: 10
+  maxReplicas: 5
   # average total CPU usage per pod (1-100)
   targetCPUUtilizationPercentage: 80
   # average memory usage per pod (100Mi-1Gi)
-  # targetMemoryUtilizationPercentage: 80
+  targetMemoryUtilizationPercentage: 80
 
 #####THE BELOW BLOCKS ARE FOR SERVICE.YAML FILES#####
 #Add the extra service ports from here or uncomment##
@@ -175,6 +191,12 @@ servicePorts:
     targetPort: 8032
     protocol: TCP
     name: "objectstoremcp"
+
+serviceAccount:
+  name: secretstoremcp-sa
+
+networkpolicy:
+  create: false
 
 ###########Ingress Values##############
 

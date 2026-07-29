@@ -18,6 +18,5 @@ global:
     ACCOUNT_ID: "###ACCOUNT_ID###"
     ENVIRONMENT: "###ENVIRONMENT###"
     BUCKET_NAME: "###BUCKET_NAME##"
-    
   objectstoremcp:
     image: "###IMAGE###"
